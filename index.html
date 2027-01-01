@@ -76,6 +76,7 @@ h2{position:relative;margin:24px 0 10px;font-size:13px;font-weight:600;color:var
 .acces{position:relative;margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .acces a{min-height:60px;padding:12px 14px;border-radius:14px;background:var(--clair);color:var(--fond);text-decoration:none;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
 .acces a.or{background:var(--or);color:#1a1400}
+.acces a.large{grid-column:1/-1}
 .acces a:focus-visible,button:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
 .acces svg{flex:none}
 .theme{position:relative;margin-top:20px;padding:14px 4px 0;border-top:1px solid rgba(212,167,44,.4);text-align:center}
@@ -142,6 +143,7 @@ h2{position:relative;margin:24px 0 10px;font-size:13px;font-weight:600;color:var
 
 
   <nav class="acces entre" style="--d:.55s" aria-label="Accès">
+    <a id="btnRapport" class="large" href="/rapport/"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Rapport mensuel des paroisses</a>
     <a href="national.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>National</a>
     <a href="paroisse.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M9.5 4.5h5M5 21V12l7-5 7 5v9M3 21h18"/></svg>Paroisse</a>
     <a href="saisie.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>Saisie semaine</a>
@@ -225,6 +227,10 @@ h2{position:relative;margin:24px 0 10px;font-size:13px;font-weight:600;color:var
   }
   afficher();
   setInterval(afficher, 60000);
+
+  // Rapport mensuel : lien réglé dans liens.js (champ rapport), sinon la page des pasteurs sans code
+  const lr = String(L.rapport || '').trim();
+  if (/^https:\/\/rccg-congo-bzv\.github\.io\/rapport\//.test(lr)) $('btnRapport').href = lr;
 
   // Écran d'ouverture : la carte s'anime, puis la page apparaît toute seule (environ 5 s, 1 s si l'appareil limite les animations)
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
