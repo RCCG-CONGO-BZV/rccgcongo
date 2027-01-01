@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RCCG Congo Brazzaville</title>
+<meta name="description" content="Portails, rapports et rappels de RCCG Congo Brazzaville.">
+<meta name="theme-color" content="#0c1836">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RCCG Congo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#0c1836;--clair:#f5f1e6;--or:#d4a72c;--or2:#e7c868;--doux:#c9cfdf;--bande:#15254a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--clair);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{position:relative;max-width:480px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));overflow:hidden}
+.rayons{position:absolute;top:0;right:0;width:300px;height:300px;pointer-events:none;animation:ray 5s ease-in-out infinite alternate}
+@keyframes ray{from{opacity:.5}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rayons{animation:none}}
+header{position:relative;display:flex;align-items:center;gap:14px}
+header img{width:54px;height:54px;flex:none;border-radius:50%;background:var(--clair);object-fit:contain}
+.salut{margin:0;font-size:13px;color:var(--or2)}
+h1{margin:2px 0 0;font:700 30px/1.05 "Cormorant Garamond",Georgia,serif}
+h2{position:relative;margin:24px 0 10px;font-size:13px;font-weight:600;color:var(--doux)}
+.liste{position:relative;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(212,167,44,.35)}
+.num{flex:none;width:56px;text-align:center}
+.num b{display:block;font-size:24px;line-height:1;color:var(--or2)}
+.num span{display:block;font-size:11px;color:var(--doux);margin-top:3px}
+.item .t{font-size:15px;font-weight:600}
+.item .d{font-size:13px;color:var(--doux);margin-top:2px}
+.evts{position:relative;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}
+.evt{display:flex;gap:14px;align-items:center;padding:12px 16px}
+.evt+.evt{border-top:1px solid rgba(255,255,255,.1)}
+.cal{flex:none;width:48px;height:52px;border-radius:10px;background:var(--clair);color:var(--fond);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.evt:first-child .cal{background:var(--or);color:#1a1400}
+.cal b{font-size:19px;line-height:1}.cal span{font-size:11px}
+.acces{position:relative;margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.acces a{min-height:60px;padding:12px 14px;border-radius:14px;background:var(--clair);color:var(--fond);text-decoration:none;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.acces a.or{background:var(--or);color:#1a1400}
+.acces a:focus-visible,button:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+.acces svg{flex:none}
+.theme{position:relative;margin-top:20px;padding:14px 4px 0;border-top:1px solid rgba(212,167,44,.4);text-align:center}
+.theme p{margin:0;font:italic 600 20px/1.3 "Cormorant Garamond",Georgia,serif}
+.theme small{display:block;margin-top:6px;font-size:12px;color:var(--doux)}
+.install{position:relative;margin-top:20px;padding:12px 14px;border-radius:16px;background:var(--bande);border:1px dashed rgba(231,200,104,.6);font-size:13px;line-height:1.4}
+.install .ligne{display:flex;align-items:center;gap:12px}
+.install button.go{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--or);color:#1a1400;font:700 13px Inter,sans-serif;cursor:pointer}
+.install .x{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:none;color:var(--doux);font-size:20px;cursor:pointer}
+.install .etape{display:flex;align-items:center;gap:8px;margin-top:4px}
+.cache{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <svg class="rayons" aria-hidden="true" viewBox="0 0 300 300"><polygon points="210,-10 140,300 175,300" fill="#d4a72c" opacity=".10"/><polygon points="210,-10 200,300 230,300" fill="#d4a72c" opacity=".14"/><polygon points="210,-10 260,300 300,280" fill="#d4a72c" opacity=".08"/></svg>
+
+  <header>
+    <img src="logo.png" alt="Logo RCCG" onerror="if(!this.dataset.e){this.dataset.e=1;this.src='rapport/logo.png'}else{this.remove()}">
+    <div>
+      <p class="salut" id="salut">Bienvenue</p>
+      <h1>RCCG Congo Brazzaville</h1>
+    </div>
+  </header>
+
+  <h2>Ce qui compte aujourd'hui</h2>
+  <div class="liste" id="alertes"></div>
+
+  <div id="blocEvts" class="cache">
+    <h2>À venir</h2>
+    <div class="evts" id="evts"></div>
+  </div>
+
+  <nav class="acces" aria-label="Accès">
+    <a href="national/"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>National</a>
+    <a href="paroisse/"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M9.5 4.5h5M5 21V12l7-5 7 5v9M3 21h18"/></svg>Paroisse</a>
+    <a href="saisie/"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>Saisie semaine</a>
+    <a class="or" href="rapport/glory.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg>12 Days</a>
+  </nav>
+
+  <div class="theme cache" id="theme"><p id="themeTxt"></p><small id="verset"></small></div>
+
+  <div class="install cache" id="instAndroid">
+    <div class="ligne">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e7c868" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>
+      <div style="flex:1">Ajoutez RCCG Congo à l'écran d'accueil de votre téléphone</div>
+      <button class="go" id="btnInstaller" type="button">Installer</button>
+    </div>
+  </div>
+  <div class="install cache" id="instIos">
+    <button class="x" id="fermerIos" type="button" aria-label="Fermer">×</button>
+    <div style="font-weight:600;margin-bottom:6px">Ajouter RCCG Congo à votre iPhone</div>
+    <div class="etape">1. Touchez <svg role="img" aria-label="Partager" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e7c868" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg> Partager, en bas de l'écran</div>
+    <div class="etape">2. Choisissez <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e7c868" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg> « Sur l'écran d'accueil »</div>
+  </div>
+</main>
+
+<script src="liens.js"></script>
+<script>
+{
+  const $ = i => document.getElementById(i);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const M = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  const MC = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  const J = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  const L = window.LIENS || {};
+
+  function afficher() {
+    const now = new Date(), h = now.getHours(), dow = now.getDay();
+    const jour = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = (a, b) => Math.round((a - b) / 86400000);
+    $('salut').textContent = (h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir') + ' · ' + J[dow] + ' ' + now.getDate() + ' ' + M[now.getMonth()];
+
+    // Rapport mensuel des pasteurs : dû le dimanche qui suit la fin du mois, 23 h 59
+    const echeance = (y, m) => { const fin = new Date(y, m + 1, 0), d = new Date(fin); d.setDate(fin.getDate() + ((7 - fin.getDay()) % 7 || 7)); return d; };
+    let mr = now.getMonth() - 1, yr = now.getFullYear();
+    if (mr < 0) { mr = 11; yr--; }
+    let ech = echeance(yr, mr);
+    if (diff(ech, jour) < 0) { mr = now.getMonth(); yr = now.getFullYear(); ech = echeance(yr, mr); }
+    const reste = diff(ech, jour);
+    // Saisie de la semaine : du dimanche 6 h au mardi 23 h 59
+    const ouverte = (dow === 0 && h >= 6) || dow === 1 || dow === 2;
+    const avantDim = (7 - dow) % 7 || 7;
+    // 12 Days of Glory : 20 → 31 décembre
+    const enCours = now.getMonth() === 11 && now.getDate() >= 20;
+    let debut = new Date(now.getFullYear(), 11, 20);
+    if (!enCours && diff(debut, jour) < 0) debut = new Date(now.getFullYear() + 1, 11, 20);
+    const jG = enCours ? now.getDate() - 19 : diff(debut, jour);
+
+    const a = [
+      { n: reste === 0 ? 'Auj.' : reste, u: reste === 0 ? 'dernier jour' : reste > 1 ? 'jours' : 'jour', t: 'Rapport de ' + M[mr], d: 'À envoyer avant le dimanche ' + ech.getDate() + ' ' + M[ech.getMonth()] + ', 23\u00a0h\u00a059' },
+      ouverte ? { n: 'Ouv.', u: 'jusqu\'à mardi', t: 'Saisie de la semaine', d: 'Ouverte jusqu\'à mardi 23\u00a0h\u00a059' }
+              : { n: avantDim, u: avantDim > 1 ? 'jours' : 'jour', t: 'Saisie de la semaine', d: 'S\'ouvre dimanche à 6\u00a0h' },
+      enCours ? { n: jG + '/12', u: 'en cours', t: '12 Days of Glory', d: 'Du 20 au 31 décembre' }
+              : { n: jG, u: jG > 1 ? 'jours' : 'jour', t: '12 Days of Glory', d: 'Commence le 20 décembre' }
+    ];
+    $('alertes').innerHTML = a.map(x => `<div class="item"><div class="num"><b>${esc(x.n)}</b><span>${esc(x.u)}</span></div><div><div class="t">${esc(x.t)}</div><div class="d">${esc(x.d)}</div></div></div>`).join('');
+
+    // Événements à venir (liens.js), passés retirés, 3 au plus
+    const ev = (Array.isArray(L.evenements) ? L.evenements : []).map(e => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(e && e.date || ''));
+      return m ? { d: new Date(+m[1], +m[2] - 1, +m[3]), titre: String(e.titre || ''), lieu: String(e.lieu || '') } : null;
+    }).filter(e => e && e.titre && diff(e.d, jour) >= 0).sort((x, y) => x.d - y.d).slice(0, 3);
+    $('blocEvts').classList.toggle('cache', !ev.length);
+    $('evts').innerHTML = ev.map(e => {
+      const k = diff(e.d, jour), quand = k === 0 ? 'aujourd\'hui' : k === 1 ? 'demain' : 'dans ' + k + ' jours';
+      return `<div class="evt"><div class="cal"><b>${e.d.getDate()}</b><span>${MC[e.d.getMonth()]}</span></div><div><div class="t" style="font-size:15px;font-weight:600">${esc(e.titre)}</div><div class="d" style="font-size:13px;color:var(--doux)">${e.lieu ? esc(e.lieu) + ' · ' : ''}${quand}</div></div></div>`;
+    }).join('');
+
+    if (String(L.theme || '').trim()) {
+      $('themeTxt').textContent = '« ' + String(L.theme).trim() + ' »';
+      $('verset').textContent = String(L.verset || '').trim();
+      $('theme').classList.remove('cache');
+    }
+  }
+  afficher();
+  setInterval(afficher, 60000);
+
+  // Installation sur le téléphone
+  const installee = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let fermeIos = false;
+  try { fermeIos = localStorage.getItem('rccg_ios_ferme') === '1'; } catch (e) {}
+  if (!installee && ios && !fermeIos) $('instIos').classList.remove('cache');
+  $('fermerIos').onclick = () => { $('instIos').classList.add('cache'); try { localStorage.setItem('rccg_ios_ferme', '1'); } catch (e) {} };
+  let invite = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; if (!installee) $('instAndroid').classList.remove('cache'); });
+  $('btnInstaller').onclick = () => {
+    if (!invite) return;
+    invite.prompt();
+    invite.userChoice.finally(() => { invite = null; $('instAndroid').classList.add('cache'); });
+  };
+  window.addEventListener('appinstalled', () => $('instAndroid').classList.add('cache'));
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
