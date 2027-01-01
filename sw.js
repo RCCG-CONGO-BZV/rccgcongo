@@ -1,5 +1,5 @@
 /* Petit service worker : la page d'accueil s'ouvre même sans réseau ; les portails, eux, demandent internet. */
-const CACHE = 'rccg-accueil-v2';
+const CACHE = 'rccg-accueil-v3';
 const FICHIERS = ['./', './index.html', './liens.js', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png', './logo.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

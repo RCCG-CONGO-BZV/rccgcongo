@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RCCG Congo Brazzaville</title>
+<meta name="claude:search" content="Aperçu animé de la page d'accueil RCCG Congo Brazzaville : rappels du jour, événements à venir, accès aux portails, thème de l'année, sur fond bleu nuit et or avec rayons de lumière, particules dorées et cartes qui apparaissent en douceur.">
 <meta name="description" content="Portails, rapports et rappels de RCCG Congo Brazzaville.">
 <meta name="theme-color" content="#0c1836">
 <link rel="manifest" href="manifest.webmanifest">
@@ -20,9 +21,40 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--fond);color:var(--clair);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 main{position:relative;max-width:480px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));overflow:hidden}
-.rayons{position:absolute;top:0;right:0;width:300px;height:300px;pointer-events:none;animation:ray 5s ease-in-out infinite alternate}
-@keyframes ray{from{opacity:.5}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.rayons{animation:none}}
+.rayons{position:absolute;top:-10px;right:-20px;width:340px;height:340px;pointer-events:none;transform-origin:70% 0;animation:ray 7s ease-in-out infinite alternate}
+@keyframes ray{from{opacity:.45;transform:rotate(-5deg)}to{opacity:1;transform:rotate(5deg)}}
+.grains{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.grains i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#e7c868;opacity:0;animation:monte linear infinite}
+@keyframes monte{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-105vh);opacity:0}}
+header img{animation:halo 3.5s ease-in-out infinite}
+@keyframes halo{0%,100%{box-shadow:0 0 0 0 rgba(231,200,104,.0)}50%{box-shadow:0 0 0 8px rgba(231,200,104,.18),0 0 28px rgba(231,200,104,.45)}}
+.entre{opacity:0}
+.pret .entre{opacity:1;animation:entre .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+#ouverture{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 45%,#16294f 0%,#0c1836 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;transition:opacity .5s ease,visibility .5s}
+#ouverture.fin{opacity:0;visibility:hidden}
+.o-logo{width:64px;height:64px;border-radius:50%;background:var(--clair);object-fit:contain;animation:entre .6s ease-out both}
+.o-carte{width:min(70vw,300px)}
+.o-carte svg{display:block;width:100%;height:auto}
+.o-titre{margin:0;font:700 26px/1.1 "Cormorant Garamond",Georgia,serif;text-align:center;animation:entre .7s ease-out 2.3s both}
+@keyframes entre{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.acces a{transition:transform .15s}.acces a:active{transform:scale(.96)}
+.acces a.or{position:relative;overflow:hidden}
+.acces a.or::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:brille 3.8s ease-in-out infinite}
+@keyframes brille{0%,60%{left:-60%}100%{left:130%}}
+.carte{position:relative;margin-top:4px;padding:14px 10px 8px;border-radius:18px;background:radial-gradient(120% 90% at 60% 40%,#15284f 0%,#0c1836 70%);border:1px solid rgba(212,167,44,.3)}
+.carte svg{display:block;width:100%;max-width:280px;height:auto;margin:0 auto}
+.pays{stroke-dasharray:1500;animation:trace 1.9s ease-out .2s both}
+@keyframes trace{from{stroke-dashoffset:1500}to{stroke-dashoffset:0}}
+.fleuve{stroke-dasharray:6 10;animation:coule 1.8s linear infinite}
+@keyframes coule{to{stroke-dashoffset:-32}}
+.ville{opacity:0;animation:apparait .5s ease-out both;animation-delay:var(--d)}
+@keyframes apparait{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.ville{transform-box:fill-box;transform-origin:center}
+.onde{opacity:0;transform-box:fill-box;transform-origin:center;animation:onde 2.4s ease-out infinite;animation-delay:var(--d)}
+@keyframes onde{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+.legende{display:flex;justify-content:center;gap:16px;font-size:12px;color:var(--doux);margin-top:4px}
+.legende span{display:flex;align-items:center;gap:6px;white-space:nowrap}.legende svg{flex:none}
+@media (prefers-reduced-motion:reduce){.rayons,.grains i,header img,.entre,.pret .entre,.acces a.or::after,.pays,.fleuve,.ville,.onde,.o-logo,.o-titre{animation:none!important}.grains{display:none}.ville{opacity:1}.onde{opacity:0}.entre{opacity:1}}
 header{position:relative;display:flex;align-items:center;gap:14px}
 header img{width:54px;height:54px;flex:none;border-radius:50%;background:var(--clair);object-fit:contain}
 .salut{margin:0;font-size:13px;color:var(--or2)}
@@ -58,10 +90,41 @@ h2{position:relative;margin:24px 0 10px;font-size:13px;font-weight:600;color:var
 </style>
 </head>
 <body>
+<div id="ouverture" aria-hidden="true">
+  <img src="logo.png" alt="" class="o-logo" onerror="this.remove()">
+  <div class="o-carte"><svg viewBox="-14 -6 336 452" role="img" aria-label="Carte du Congo avec le fleuve Congo et les villes de Owando, Brazzaville, Nkayi et Pointe-Noire">
+        <path class="pays" d="M208 5 L236 12 L304 14 L298 52 L292 90 L276 170 L268 230 L232 262 L208 300 L188 350 L172 389 L150 404 L120 398 L84 403 L60 412 L46 424 L30 404 L4 370 L16 336 L30 312 L60 300 L96 296 L116 288 L126 262 L132 230 L126 196 L120 168 L104 146 L88 125 L106 112 L118 100 L96 82 L120 77 L200 77 L206 40 Z" fill="rgba(245,241,230,.05)" stroke="#d4a72c" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M304 14 L292 90 L276 170 L268 230 L232 262 L208 300 L188 350 L172 389" fill="none" stroke="#3f6fc4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+        <path class="fleuve" d="M304 14 L292 90 L276 170 L268 230 L232 262 L208 300 L188 350 L172 389" fill="none" stroke="#9cc2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="300" y="150" fill="#9cc2ff" font-size="11" font-style="italic" transform="rotate(-78 300 150)">Oubangui</text>
+        <text x="236" y="318" fill="#9cc2ff" font-size="11" font-style="italic" transform="rotate(-62 236 318)">fleuve Congo</text>
+
+        <g style="--d:1.9s"><circle class="onde" cx="196" cy="205" r="6" fill="none" stroke="#e7c868" stroke-width="2"/><circle class="ville" cx="196" cy="205" r="6" fill="#e7c868"/></g>
+        <text class="ville" style="--d:2.0s" x="184" y="209" text-anchor="end" fill="#f5f1e6" font-size="13" font-weight="600">Owando</text>
+
+        <g style="--d:2.15s"><circle class="onde" cx="171" cy="387" r="7" fill="none" stroke="#e7c868" stroke-width="2"/><circle class="ville" cx="171" cy="387" r="7" fill="#e7c868"/></g>
+        <text class="ville" style="--d:2.25s" x="182" y="410" fill="#f5f1e6" font-size="14" font-weight="700">Brazzaville</text>
+
+        <g style="--d:2.4s"><circle class="onde" cx="92" cy="383" r="6" fill="none" stroke="#e7c868" stroke-width="2"/><circle class="ville" cx="92" cy="383" r="6" fill="#e7c868"/></g>
+        <text class="ville" style="--d:2.5s" x="92" y="366" text-anchor="middle" fill="#f5f1e6" font-size="13" font-weight="600">Nkayi</text>
+
+        <g style="--d:2.65s"><circle class="onde" cx="34" cy="410" r="6" fill="none" stroke="#e7c868" stroke-width="2"/><circle class="ville" cx="34" cy="410" r="6" fill="#e7c868"/></g>
+        <text class="ville" style="--d:2.75s" x="8" y="438" fill="#f5f1e6" font-size="13" font-weight="600">Pointe-Noire</text>
+        <text x="-10" y="330" fill="#6f87b8" font-size="11" font-style="italic" transform="rotate(-60 -10 330)">Océan</text>
+      </svg></div>
+  <p class="o-titre">RCCG Congo Brazzaville</p>
+</div>
 <main>
   <svg class="rayons" aria-hidden="true" viewBox="0 0 300 300"><polygon points="210,-10 140,300 175,300" fill="#d4a72c" opacity=".10"/><polygon points="210,-10 200,300 230,300" fill="#d4a72c" opacity=".14"/><polygon points="210,-10 260,300 300,280" fill="#d4a72c" opacity=".08"/></svg>
 
-  <header>
+  <div class="grains" aria-hidden="true">
+    <i style="left:8%;animation-duration:11s;animation-delay:0s"></i><i style="left:22%;animation-duration:14s;animation-delay:3s"></i>
+    <i style="left:37%;animation-duration:12s;animation-delay:6s"></i><i style="left:55%;animation-duration:15s;animation-delay:1.5s"></i>
+    <i style="left:68%;animation-duration:10s;animation-delay:4.5s"></i><i style="left:81%;animation-duration:13s;animation-delay:2s"></i>
+    <i style="left:92%;animation-duration:16s;animation-delay:7s"></i><i style="left:46%;animation-duration:18s;animation-delay:9s;width:3px;height:3px"></i>
+  </div>
+
+  <header class="entre">
     <img src="logo.png" alt="Logo RCCG" onerror="if(!this.dataset.e){this.dataset.e=1;this.src='/rapport/logo.png'}else{this.remove()}">
     <div>
       <p class="salut" id="salut">Bienvenue</p>
@@ -69,22 +132,23 @@ h2{position:relative;margin:24px 0 10px;font-size:13px;font-weight:600;color:var
     </div>
   </header>
 
-  <h2>Ce qui compte aujourd'hui</h2>
+  <h2 class="entre" style="--d:.1s">Ce qui compte aujourd'hui</h2>
   <div class="liste" id="alertes"></div>
 
-  <div id="blocEvts" class="cache">
+  <div id="blocEvts" class="cache entre" style="--d:.45s">
     <h2>À venir</h2>
     <div class="evts" id="evts"></div>
   </div>
 
-  <nav class="acces" aria-label="Accès">
+
+  <nav class="acces entre" style="--d:.55s" aria-label="Accès">
     <a href="national.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>National</a>
     <a href="paroisse.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M9.5 4.5h5M5 21V12l7-5 7 5v9M3 21h18"/></svg>Paroisse</a>
     <a href="saisie.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>Saisie semaine</a>
     <a class="or" href="/rapport/glory.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg>12 Days</a>
   </nav>
 
-  <div class="theme cache" id="theme"><p id="themeTxt"></p><small id="verset"></small></div>
+  <div class="theme cache entre" style="--d:.7s" id="theme"><p id="themeTxt"></p><small id="verset"></small></div>
 
   <div class="install cache" id="instAndroid">
     <div class="ligne">
@@ -140,7 +204,7 @@ h2{position:relative;margin:24px 0 10px;font-size:13px;font-weight:600;color:var
       enCours ? { n: jG + '/12', u: 'en cours', t: '12 Days of Glory', d: 'Du 20 au 31 décembre' }
               : { n: jG, u: jG > 1 ? 'jours' : 'jour', t: '12 Days of Glory', d: 'Commence le 20 décembre' }
     ];
-    $('alertes').innerHTML = a.map(x => `<div class="item"><div class="num"><b>${esc(x.n)}</b><span>${esc(x.u)}</span></div><div><div class="t">${esc(x.t)}</div><div class="d">${esc(x.d)}</div></div></div>`).join('');
+    $('alertes').innerHTML = a.map((x, i) => `<div class="item entre" style="--d:${(0.15 + i * 0.1).toFixed(2)}s"><div class="num"><b data-n="${typeof x.n === 'number' ? x.n : ''}">${esc(x.n)}</b><span>${esc(x.u)}</span></div><div><div class="t">${esc(x.t)}</div><div class="d">${esc(x.d)}</div></div></div>`).join('');
 
     // Événements à venir (liens.js), passés retirés, 3 au plus
     const ev = (Array.isArray(L.evenements) ? L.evenements : []).map(e => {
@@ -161,6 +225,24 @@ h2{position:relative;margin:24px 0 10px;font-size:13px;font-weight:600;color:var
   }
   afficher();
   setInterval(afficher, 60000);
+
+  // Écran d'ouverture : la carte s'anime, puis la page apparaît toute seule (environ 5 s, 1 s si l'appareil limite les animations)
+  const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ouv = $('ouverture');
+  const ouvrir = () => { if (document.body.classList.contains('pret')) return; document.body.classList.add('pret'); ouv.classList.add('fin'); setTimeout(() => ouv.remove(), 600); compter(); };
+  setTimeout(ouvrir, calme ? 1000 : 4500);
+  ouv.addEventListener('click', ouvrir);
+
+  // Les chiffres montent quand la page apparaît (sauf si l'appareil demande moins d'animations)
+  function compter() { if (!calme) {
+    document.querySelectorAll('.num b[data-n]').forEach((b, k) => {
+      const fin = Number(b.dataset.n); if (!(fin > 0)) return;
+      const t0 = performance.now() + 200 + k * 100, duree = 900;
+      b.textContent = '0';
+      const pas = t => { const x = Math.min(1, Math.max(0, (t - t0) / duree)); b.textContent = Math.round(fin * (1 - Math.pow(1 - x, 3))); if (x < 1) requestAnimationFrame(pas); };
+      requestAnimationFrame(pas);
+    });
+  } }
 
   // Installation sur le téléphone
   const installee = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
